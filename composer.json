@@ -1,0 +1,40 @@
+{
+  "name": "payzu/onboarding",
+  "description": "SDK de backend da abertura de conta PayZu: propostas, jornada por link ou embutida e callbacks.",
+  "type": "library",
+  "homepage": "https://github.com/payzu/payzu-onboarding-php",
+  "license": "MIT",
+  "authors": [{ "name": "PayZu", "email": "suporte@payzu.com.br" }],
+  "require": {
+    "php": "^8.1",
+    "ext-curl": "*",
+    "ext-json": "*",
+    "ext-mbstring": "*",
+    "guzzlehttp/guzzle": "^7.9",
+    "guzzlehttp/psr7": "^2.7"
+  },
+  "require-dev": {
+    "friendsofphp/php-cs-fixer": "^3.95",
+    "google/auth": "^1.55",
+    "phpstan/phpstan": "^2.3",
+    "phpunit/phpunit": "^10.5 || ^11.5 || ^12.5 || ^13.4"
+  },
+  "suggest": {
+    "google/auth": "Para Auth::google(): o ID token da conta de serviço em que o processo roda."
+  },
+  "autoload": {
+    "psr-4": {
+      "PayZu\\Onboarding\\": "src/",
+      "PayZu\\Onboarding\\Generated\\": "generated/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": { "PayZu\\Onboarding\\Tests\\": "tests/" }
+  },
+  "scripts": {
+    "lint": "php-cs-fixer check --diff",
+    "analyse": "phpstan analyse",
+    "test": "phpunit"
+  },
+  "config": { "sort-packages": true }
+}
