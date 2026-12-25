@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+### Novo
+
+- O SDK sai no Packagist. Troque a instalação pelo GitHub por `composer require payzu/onboarding`.
+
+### Correções
+
+- `check_kind` da lista de autenticações faciais aceita nulo no tipo.
+
 ## 0.3.1
 
 - Sem mudança nesta linguagem.

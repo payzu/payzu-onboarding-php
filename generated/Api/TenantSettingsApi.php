@@ -940,7 +940,7 @@ class TenantSettingsApi
      *
      * @throws \PayZu\Onboarding\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \PayZu\Onboarding\Generated\Model\DomainSettings|\PayZu\Onboarding\Generated\Model\Problem|\PayZu\Onboarding\Generated\Model\Problem|\PayZu\Onboarding\Generated\Model\Problem|\PayZu\Onboarding\Generated\Model\Problem
+     * @return \PayZu\Onboarding\Generated\Model\DomainSettings|\PayZu\Onboarding\Generated\Model\Problem|\PayZu\Onboarding\Generated\Model\Problem|\PayZu\Onboarding\Generated\Model\Problem|\PayZu\Onboarding\Generated\Model\Problem|\PayZu\Onboarding\Generated\Model\Problem
      */
     public function updateDomainSettings($updateTenantDomainRequest, string $contentType = self::contentTypes['updateDomainSettings'][0])
     {
@@ -958,7 +958,7 @@ class TenantSettingsApi
      *
      * @throws \PayZu\Onboarding\Generated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \PayZu\Onboarding\Generated\Model\DomainSettings|\PayZu\Onboarding\Generated\Model\Problem|\PayZu\Onboarding\Generated\Model\Problem|\PayZu\Onboarding\Generated\Model\Problem|\PayZu\Onboarding\Generated\Model\Problem, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \PayZu\Onboarding\Generated\Model\DomainSettings|\PayZu\Onboarding\Generated\Model\Problem|\PayZu\Onboarding\Generated\Model\Problem|\PayZu\Onboarding\Generated\Model\Problem|\PayZu\Onboarding\Generated\Model\Problem|\PayZu\Onboarding\Generated\Model\Problem, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateDomainSettingsWithHttpInfo($updateTenantDomainRequest, string $contentType = self::contentTypes['updateDomainSettings'][0])
     {
@@ -1007,6 +1007,12 @@ class TenantSettingsApi
                         $response,
                     );
                 case 403:
+                    return $this->handleResponseWithDataType(
+                        '\PayZu\Onboarding\Generated\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 429:
                     return $this->handleResponseWithDataType(
                         '\PayZu\Onboarding\Generated\Model\Problem',
                         $request,
@@ -1067,6 +1073,14 @@ class TenantSettingsApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\PayZu\Onboarding\Generated\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\PayZu\Onboarding\Generated\Model\Problem',

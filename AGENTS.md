@@ -5,11 +5,10 @@ Official PHP SDK to open accounts and to check a person by the face, for code th
 ## Install
 
 ```bash
-composer config repositories.payzu-onboarding vcs https://github.com/payzu/payzu-onboarding-php.git
-composer require payzu/onboarding:0.3.1 google/auth
+composer require payzu/onboarding google/auth
 ```
 
-PHP 8.1 or later, with `curl`, `json` and `mbstring`. It is not on Packagist: the first command is required. `google/auth` is only for `Auth::google()`.
+PHP 8.1 or later, with `curl`, `json` and `mbstring`. `google/auth` is only for `Auth::google()`.
 
 ## Credentials and environments
 

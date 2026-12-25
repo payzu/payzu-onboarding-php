@@ -99,7 +99,7 @@ class FaceAuthenticationPageItemsInner implements ModelInterface, ArrayAccess, \
         'id' => false,
         'externalId' => false,
         'status' => false,
-        'checkKind' => false,
+        'checkKind' => true,
         'taxId' => false,
         'companyTaxId' => true,
         'rejectionReason' => true,
@@ -391,8 +391,8 @@ class FaceAuthenticationPageItemsInner implements ModelInterface, ArrayAccess, \
         if ($this->container['status'] === null) {
             $invalidProperties[] = "'status' can't be null";
         }
-        if ($this->container['checkKind'] === null) {
-            $invalidProperties[] = "'checkKind' can't be null";
+        if ($this->container['checkKind'] === null && !$this->isNullableSetToNull('checkKind')) {
+            $invalidProperties[] = "'checkKind' is required";
         }
         if ($this->container['taxId'] === null) {
             $invalidProperties[] = "'taxId' can't be null";
@@ -529,7 +529,7 @@ class FaceAuthenticationPageItemsInner implements ModelInterface, ArrayAccess, \
     /**
      * Gets checkKind
      *
-     * @return string
+     * @return string|null
      */
     public function getCheckKind()
     {
@@ -539,14 +539,21 @@ class FaceAuthenticationPageItemsInner implements ModelInterface, ArrayAccess, \
     /**
      * Sets checkKind
      *
-     * @param string $checkKind Tipo da captura: `face_auth`, a face comparada com a captura de referência que o CPF já tem; `pf_onboarding`, quando o CPF ainda não tinha captura de referência e a tentativa abriu o cadastro da pessoa física.
+     * @param string|null $checkKind Tipo da captura: `face_auth`, a face comparada com a captura de referência que o CPF já tem; `pf_onboarding`, quando o CPF ainda não tinha captura de referência e a tentativa abriu o cadastro da pessoa física. Nulo na chave de empresa integradora.
      *
      * @return self
      */
     public function setCheckKind($checkKind)
     {
         if (is_null($checkKind)) {
-            throw new \InvalidArgumentException('non-nullable checkKind cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'checkKind');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('checkKind', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['checkKind'] = $checkKind;
 
